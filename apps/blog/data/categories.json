@@ -1,0 +1,71 @@
+{
+  "categories": [
+    {
+      "title": "AI",
+      "url": "#ai",
+      "isActive": true,
+      "icon": "robot",
+      "items": [
+        { "title": "LLMs", "url": "#llms" },
+        { "title": "AI Agents", "url": "#ai-agents" },
+        { "title": "Automation", "url": "#automation" }
+      ]
+    },
+    {
+      "title": "Developer Tools",
+      "url": "#developer-tools",
+      "icon": "wrench",
+      "items": [
+        { "title": "Code Quality", "url": "#code-quality" },
+        { "title": "Testing", "url": "#testing" },
+        { "title": "CI/CD", "url": "#ci-cd" }
+      ]
+    },
+    {
+      "title": "CMS",
+      "url": "#cms",
+      "icon": "book-open",
+      "items": [
+        { "title": "Headless CMS", "url": "#headless-cms" },
+        { "title": "Traditional CMS", "url": "#traditional-cms" },
+        { "title": "Static Site CMS", "url": "#static-site-cms" }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "title": "Best RAG Tools",
+      "url": "#best-rag-tools",
+      "icon": "folder",
+      "items": [
+        { "title": "Vector Databases", "url": "#vector-databases" },
+        { "title": "Retrieval Pipelines", "url": "#retrieval-pipelines" },
+        { "title": "Evaluation Tools", "url": "#evaluation-tools" }
+      ]
+    },
+    {
+      "title": "Best AI Agent Frameworks",
+      "url": "#best-ai-agent-frameworks",
+      "icon": "folder",
+      "items": [
+        { "title": "Orchestration", "url": "#orchestration" },
+        { "title": "Memory & Context", "url": "#memory-context" },
+        { "title": "Observability", "url": "#observability" }
+      ]
+    },
+    {
+      "title": "Best DevOps Tools",
+      "url": "#best-devops-tools",
+      "icon": "folder",
+      "items": [
+        { "title": "Containers", "url": "#containers" },
+        { "title": "Monitoring", "url": "#monitoring" },
+        { "title": "Deployment", "url": "#deployment" }
+      ]
+    }
+  ],
+  "navSecondary": [
+    { "title": "Support", "url": "#", "icon": "lifebuoy" },
+    { "title": "Feedback", "url": "#", "icon": "paper-plane" }
+  ]
+}

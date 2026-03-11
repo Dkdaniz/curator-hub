@@ -1,0 +1,224 @@
+{
+  "defaultHash": "llms",
+  "categories": [
+    {
+      "slug": "llms",
+      "title": "LLMs",
+      "subtitle": "Ferramentas focadas em modelos de linguagem",
+      "items": [
+        {
+          "name": "OpenRouter",
+          "description": "Roteamento e acesso unificado para múltiplos provedores de LLM.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "LiteLLM",
+          "description": "Gateway com fallback, logs e controle de custo para apps com LLM."
+        },
+        {
+          "name": "Vercel AI SDK",
+          "description": "Abstrações para streaming, tool calling e chat interfaces.",
+          "badge": { "label": "New", "variant": "new" }
+        },
+        {
+          "name": "Portkey",
+          "description": "Observabilidade e governance para produção com modelos.",
+          "badge": { "label": "Sponsored", "variant": "sponsored" }
+        }
+      ]
+    },
+    {
+      "slug": "ai-agents",
+      "title": "AI Agents",
+      "subtitle": "Orquestração de agentes e execução de tarefas",
+      "items": [
+        {
+          "name": "LangGraph",
+          "description": "Fluxos stateful para agentes com controle de execução."
+        },
+        {
+          "name": "CrewAI",
+          "description": "Coordenação de múltiplos agentes por papéis e objetivos.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "AutoGen",
+          "description": "Framework para conversas multi-agent com ferramentas."
+        },
+        {
+          "name": "Smolagents",
+          "description": "Biblioteca enxuta para agentes com foco em simplicidade.",
+          "badge": { "label": "New", "variant": "new" }
+        }
+      ]
+    },
+    {
+      "slug": "automation",
+      "title": "Automation",
+      "subtitle": "Automação de fluxos, integrações e tarefas repetitivas",
+      "items": [
+        {
+          "name": "n8n",
+          "description": "Automação de workflows com centenas de integrações.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "Make",
+          "description": "Orquestração visual de processos e APIs."
+        },
+        {
+          "name": "Zapier",
+          "description": "Automação no-code para operações de produto e marketing."
+        },
+        {
+          "name": "Pipedream",
+          "description": "Workflows serverless para eventos, webhooks e cron."
+        }
+      ]
+    },
+    {
+      "slug": "code-quality",
+      "title": "Code Quality",
+      "subtitle": "Ferramentas para qualidade e manutenção de código",
+      "items": [
+        {
+          "name": "SonarQube",
+          "description": "Análise estática para bugs, vulnerabilities e code smells."
+        },
+        {
+          "name": "Code Climate",
+          "description": "Métricas de maintainability e cobertura de testes."
+        },
+        {
+          "name": "Semgrep",
+          "description": "SAST rápido com regras customizáveis.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "Snyk Code",
+          "description": "Detecção de problemas de segurança no código."
+        }
+      ]
+    },
+    {
+      "slug": "testing",
+      "title": "Testing",
+      "subtitle": "Stack de testes para frontend, backend e APIs",
+      "items": [
+        {
+          "name": "Playwright",
+          "description": "E2E moderno com suporte multi-browser.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "Cypress",
+          "description": "Testes end-to-end com excelente DX para frontend."
+        },
+        {
+          "name": "Vitest",
+          "description": "Runner de testes rápido para projetos TS/JS."
+        },
+        {
+          "name": "Postman",
+          "description": "Validação e automação de testes de API."
+        }
+      ]
+    },
+    {
+      "slug": "ci-cd",
+      "title": "CI/CD",
+      "subtitle": "Pipelines, build e deploy contínuo",
+      "items": [
+        {
+          "name": "GitHub Actions",
+          "description": "Automação de pipelines integrada ao repositório."
+        },
+        {
+          "name": "CircleCI",
+          "description": "Execução paralela e otimização de pipelines.",
+          "badge": { "label": "New", "variant": "new" }
+        },
+        {
+          "name": "Buildkite",
+          "description": "Infra flexível para pipelines de alto volume."
+        },
+        {
+          "name": "Argo CD",
+          "description": "GitOps para deploy contínuo em Kubernetes.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        }
+      ]
+    },
+    {
+      "slug": "headless-cms",
+      "title": "Headless CMS",
+      "subtitle": "CMS desacoplado para conteúdo omnichannel",
+      "items": [
+        {
+          "name": "Sanity",
+          "description": "Content lake e schema flexível para produtos digitais.",
+          "badge": { "label": "Highlight", "variant": "highlight" }
+        },
+        {
+          "name": "Contentful",
+          "description": "Plataforma enterprise para modelagem e entrega de conteúdo."
+        },
+        {
+          "name": "Strapi",
+          "description": "Headless CMS open-source com API-first."
+        },
+        {
+          "name": "DatoCMS",
+          "description": "CMS orientado a performance para experiências web."
+        }
+      ]
+    },
+    {
+      "slug": "traditional-cms",
+      "title": "Traditional CMS",
+      "subtitle": "Soluções clássicas para gestão completa de sites",
+      "items": [
+        {
+          "name": "WordPress",
+          "description": "Ecossistema robusto com plugins e temas em escala."
+        },
+        {
+          "name": "Drupal",
+          "description": "CMS altamente customizável para projetos complexos."
+        },
+        {
+          "name": "Joomla",
+          "description": "CMS tradicional para portais e sites corporativos."
+        },
+        {
+          "name": "Ghost",
+          "description": "Publicação orientada a conteúdo e newsletters.",
+          "badge": { "label": "New", "variant": "new" }
+        }
+      ]
+    },
+    {
+      "slug": "static-site-cms",
+      "title": "Static Site CMS",
+      "subtitle": "CMS para sites estáticos e fluxo Git-based",
+      "items": [
+        {
+          "name": "Decap CMS",
+          "description": "CMS Git-based com edição visual para JAMstack."
+        },
+        {
+          "name": "Tina",
+          "description": "Edição inline para sites React e markdown."
+        },
+        {
+          "name": "CloudCannon",
+          "description": "Editor visual para times de conteúdo em sites estáticos."
+        },
+        {
+          "name": "Pages CMS",
+          "description": "Gestão de conteúdo simples para sites rápidos."
+        }
+      ]
+    }
+  ]
+}
