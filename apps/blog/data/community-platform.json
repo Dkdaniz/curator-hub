@@ -1,0 +1,135 @@
+{
+  "localeConfig": {
+    "requiredLocales": [
+      "en-US",
+      "pt-BR"
+    ],
+    "defaultLocale": "en-US",
+    "fallbackLocale": "en-US"
+  },
+  "config": {
+    "defaultCategorySlug": "llms",
+    "defaultLocale": "en-US",
+    "fallbackLocale": "en-US"
+  },
+  "navigation": {
+    "sidebar": {
+      "categoryRootIds": [
+        "ai",
+        "developer-tools",
+        "cms"
+      ],
+      "collectionIds": [
+        "best-rag-tools",
+        "best-ai-agent-frameworks",
+        "best-devops-tools"
+      ]
+    },
+    "secondary": [
+      {
+        "id": "support",
+        "href": "#",
+        "icon": "lifebuoy",
+        "order": 0
+      },
+      {
+        "id": "feedback",
+        "href": "#",
+        "icon": "paper-plane",
+        "order": 1
+      }
+    ]
+  },
+  "locales": {
+    "en-US": {
+      "ui": {
+        "sections": {
+          "category": "Category",
+          "collection": "Collection"
+        },
+        "actions": {
+          "back": "Go back",
+          "visitWebsite": "Visit Website",
+          "follow": "Follow",
+          "submit": "Submit"
+        },
+        "labels": {
+          "foundedBy": "Founded by",
+          "recommended": "Recommended"
+        },
+        "newsletter": {
+          "title": "Subscribe to our newsletter 🤩",
+          "description": "We regularly list new indie products & makers. Get them in your inbox!"
+        },
+        "sidebar": {
+          "company": "Acme Inc",
+          "plan": "Enterprise",
+          "search": "Search",
+          "spotlight": "Spotlight",
+          "searchPlaceholder": "Search tools, categories and collections...",
+          "noCategoryFound": "No category found.",
+          "noCollectionFound": "No collection found.",
+          "navigate": "Navigate",
+          "open": "Open",
+          "close": "Close",
+          "secondary": {
+            "support": "Support",
+            "feedback": "Feedback"
+          }
+        },
+        "userMenu": {
+          "upgrade": "Upgrade to Pro",
+          "account": "Account",
+          "billing": "Billing",
+          "notifications": "Notifications",
+          "logout": "Log out"
+        }
+      }
+    },
+    "pt-BR": {
+      "ui": {
+        "sections": {
+          "category": "Categoria",
+          "collection": "Colecao"
+        },
+        "actions": {
+          "back": "Voltar",
+          "visitWebsite": "Visitar site",
+          "follow": "Seguir",
+          "submit": "Enviar"
+        },
+        "labels": {
+          "foundedBy": "Fundado por",
+          "recommended": "Recomendados"
+        },
+        "newsletter": {
+          "title": "Assine nossa newsletter 🤩",
+          "description": "Listamos novos produtos e makers com frequencia. Receba no seu e-mail!"
+        },
+        "sidebar": {
+          "company": "Acme Inc",
+          "plan": "Enterprise",
+          "search": "Buscar",
+          "spotlight": "Destaques",
+          "searchPlaceholder": "Busque ferramentas, categorias e colecoes...",
+          "noCategoryFound": "Nenhuma categoria encontrada.",
+          "noCollectionFound": "Nenhuma colecao encontrada.",
+          "navigate": "Navegar",
+          "open": "Abrir",
+          "close": "Fechar",
+          "secondary": {
+            "support": "Suporte",
+            "feedback": "Feedback"
+          }
+        },
+        "userMenu": {
+          "upgrade": "Fazer upgrade para Pro",
+          "account": "Conta",
+          "billing": "Cobranca",
+          "notifications": "Notificacoes",
+          "logout": "Sair"
+        }
+      }
+    }
+  }
+}

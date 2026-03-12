@@ -1,11 +1,27 @@
-import categoriesDataJson from "@/data/categories.json"
-import toolsDataJson from "@/data/tools.json"
+import {
+  buildSidebarTree,
+  getCatalogRepository,
+  getChildCategories,
+  getLocaleBundle,
+  getToolsByCategory,
+  resolveBadgeLabel,
+  resolveCategoryLabel,
+  resolveCategorySubtitle,
+  resolveCategoryTitle,
+  resolveCollectionLabel,
+  resolveToolDescription,
+  resolveToolShortDescription,
+} from "@/lib/catalog"
 
-export type BadgeVariant = "highlight" | "new" | "sponsored"
+export type BadgeVariant = string
 
 export type CuratedItem = {
+  id: string
+  slug: string
   name: string
   description: string
+  logoUrl?: string
+  bannerImagemUrl?: string
   badge?: { label: string; variant: BadgeVariant }
   author?: string
   website?: string
@@ -33,26 +49,93 @@ export type SecondaryNavItem = {
   icon: "lifebuoy" | "paper-plane"
 }
 
-type CategoriesData = {
-  categories: CategoryNavItem[]
-  collections: CategoryNavItem[]
-  navSecondary: SecondaryNavItem[]
+const repo = getCatalogRepository()
+const primaryLocale =
+  getLocaleBundle(repo.localeConfig.defaultLocale) ??
+  getLocaleBundle(repo.localeConfig.fallbackLocale)
+const fallbackLocale =
+  getLocaleBundle(repo.localeConfig.fallbackLocale) ?? primaryLocale
+
+if (!primaryLocale || !fallbackLocale) {
+  throw new Error("Locale bundles are missing for catalog rendering")
 }
 
-type ToolsData = {
-  defaultHash: string
-  categories: CuratedCategory[]
+const locale = {
+  primary: primaryLocale,
+  fallback: fallbackLocale,
 }
 
-const categoriesData = categoriesDataJson as CategoriesData
-const toolsData = toolsDataJson as ToolsData
+const sidebarTree = buildSidebarTree(repo)
 
-export const categoriesNav = categoriesData.categories
-export const collectionsNav = categoriesData.collections
-export const navSecondary = categoriesData.navSecondary
+function toNavIcon(icon: string | null | undefined): CategoryNavItem["icon"] {
+  if (icon === "robot") return "robot"
+  if (icon === "wrench") return "wrench"
+  if (icon === "book-open") return "book-open"
+  return "folder"
+}
 
-export const defaultHash = toolsData.defaultHash
-export const curatedCategories = toolsData.categories
+export const categoriesNav: CategoryNavItem[] = sidebarTree.categories.map(
+  (rootNode, index) => ({
+    title: resolveCategoryLabel(locale, rootNode.category.id, rootNode.category.slug),
+    url: `#${rootNode.category.slug}`,
+    isActive: index === 0,
+    icon: toNavIcon(rootNode.category.icon),
+    items: rootNode.children.map((child) => ({
+      title: resolveCategoryLabel(locale, child.category.id, child.category.slug),
+      url: `#${child.category.slug}`,
+    })),
+  })
+)
+
+export const collectionsNav: CategoryNavItem[] = sidebarTree.collections.map(
+  (collection) => ({
+    title: resolveCollectionLabel(locale, collection.id, collection.slug),
+    url: `#${collection.slug}`,
+    icon: "folder",
+    items: [],
+  })
+)
+
+export const navSecondary: SecondaryNavItem[] = sidebarTree.secondary.map((item) => ({
+  title: item.id,
+  url: item.href,
+  icon: item.icon === "paper-plane" ? "paper-plane" : "lifebuoy",
+}))
+
+export const defaultHash = repo.config.defaultCategorySlug
+
+const categoriesWithTools: CuratedCategory[] = repo.taxonomy.categories.map((category) => {
+  const items = getToolsByCategory(repo, category.id).map<CuratedItem>((tool) => {
+    const badgeLabel = resolveBadgeLabel(locale, tool.meta.badge)
+
+    return {
+      id: tool.id,
+      slug: tool.slug,
+      name: tool.name,
+      description: resolveToolShortDescription(locale, tool),
+      logoUrl: tool.logo ?? undefined,
+      bannerImagemUrl: tool.coverImage ?? undefined,
+      badge: tool.meta.badge
+        ? {
+            label: badgeLabel ?? tool.meta.badge,
+            variant: tool.meta.badge,
+          }
+        : undefined,
+      author: tool.author?.name ?? undefined,
+      website: tool.links.website ?? undefined,
+      fullDescription: resolveToolDescription(locale, tool),
+    }
+  })
+
+  return {
+    slug: category.slug,
+    title: resolveCategoryTitle(locale, category.id, category.slug),
+    subtitle: resolveCategorySubtitle(locale, category.id),
+    items,
+  }
+})
+
+export const curatedCategories = categoriesWithTools
 
 export const curatedByCategory: Record<string, Omit<CuratedCategory, "slug">> =
   Object.fromEntries(
@@ -66,26 +149,68 @@ export const curatedByCategory: Record<string, Omit<CuratedCategory, "slug">> =
     ])
   )
 
+const categoryDepthById = new Map<string, number>()
+
+function getCategoryDepth(categoryId: string): number {
+  const cached = categoryDepthById.get(categoryId)
+  if (typeof cached === "number") {
+    return cached
+  }
+
+  const category = repo.taxonomy.categories.find((entry) => entry.id === categoryId)
+  if (!category || !category.parentId) {
+    categoryDepthById.set(categoryId, 0)
+    return 0
+  }
+
+  const depth = getCategoryDepth(category.parentId) + 1
+  categoryDepthById.set(categoryId, depth)
+  return depth
+}
+
+export const itemCategorySlugByName: Record<string, string> = Object.fromEntries(
+  repo.tools.tools.map((tool) => {
+    const sortedCategories = [...tool.taxonomy.categories].sort(
+      (a, b) => getCategoryDepth(b) - getCategoryDepth(a)
+    )
+
+    const selectedCategoryId = sortedCategories[0] ?? tool.taxonomy.categories[0]
+    const selectedCategory = repo.taxonomy.categories.find(
+      (category) => category.id === selectedCategoryId
+    )
+
+    return [tool.name, selectedCategory?.slug ?? defaultHash]
+  })
+)
+
 export const menuTrailByHash: Record<
   string,
   { section: "Category" | "Collection"; label: string }
 > = (() => {
   const trail: Record<string, { section: "Category" | "Collection"; label: string }> = {}
 
-  const addEntries = (
-    section: "Category" | "Collection",
-    entries: CategoryNavItem[]
-  ) => {
-    for (const entry of entries) {
-      trail[entry.url.replace("#", "")] = { section, label: entry.title }
-      for (const child of entry.items) {
-        trail[child.url.replace("#", "")] = { section, label: child.title }
-      }
+  for (const category of repo.taxonomy.categories) {
+    trail[category.slug] = {
+      section: "Category",
+      label: resolveCategoryLabel(locale, category.id, category.slug),
     }
   }
 
-  addEntries("Category", categoriesNav)
-  addEntries("Collection", collectionsNav)
+  for (const collection of repo.taxonomy.collections) {
+    trail[collection.slug] = {
+      section: "Collection",
+      label: resolveCollectionLabel(locale, collection.id, collection.slug),
+    }
+  }
 
   return trail
 })()
+
+export function getCategoryChildrenBySlug(slug: string) {
+  const category = repo.taxonomy.categories.find((entry) => entry.slug === slug)
+  if (!category) {
+    return []
+  }
+
+  return getChildCategories(repo, category.id)
+}

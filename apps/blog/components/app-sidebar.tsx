@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { createPortal } from "react-dom"
+import { useTranslation } from "react-i18next"
 
 import { NavMain } from "@/components/nav-main"
 import { NavSecondary } from "@/components/nav-secondary"
@@ -12,6 +13,7 @@ import {
   navSecondary,
   type CategoryNavItem,
 } from "@/lib/curation-data"
+import { hashFromUrl, normalizeI18nKey } from "@/lib/i18n-keys"
 import { GlowingEffect } from "@repo/ui/glowing-effect"
 import { Input } from "@repo/ui/input"
 import {
@@ -20,7 +22,6 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
 } from "./sidebar"
 import {
@@ -57,17 +58,8 @@ type SearchEntry = {
   icon: React.ReactNode
 }
 
-const categoryItems = categoriesNav.map((item) => ({
-  ...item,
-  icon: navIcon(item.icon),
-}))
-
-const collectionItems = collectionsNav.map((item) => ({
-  ...item,
-  icon: navIcon(item.icon),
-}))
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { t } = useTranslation()
   const [isSearchOpen, setIsSearchOpen] = React.useState(false)
   const [isMounted, setIsMounted] = React.useState(false)
   const [query, setQuery] = React.useState("")
@@ -102,6 +94,42 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     return () => window.clearTimeout(id)
   }, [isSearchOpen])
 
+  const categoryItems = React.useMemo(
+    () =>
+      categoriesNav.map((item) => ({
+        ...item,
+        title: t(`curation.hashLabels.${hashFromUrl(item.url)}`, {
+          defaultValue: item.title,
+        }),
+        items: item.items.map((sub) => ({
+          ...sub,
+          title: t(`curation.hashLabels.${hashFromUrl(sub.url)}`, {
+            defaultValue: sub.title,
+          }),
+        })),
+        icon: navIcon(item.icon),
+      })),
+    [t]
+  )
+
+  const collectionItems = React.useMemo(
+    () =>
+      collectionsNav.map((item) => ({
+        ...item,
+        title: t(`curation.hashLabels.${hashFromUrl(item.url)}`, {
+          defaultValue: item.title,
+        }),
+        items: item.items.map((sub) => ({
+          ...sub,
+          title: t(`curation.hashLabels.${hashFromUrl(sub.url)}`, {
+            defaultValue: sub.title,
+          }),
+        })),
+        icon: navIcon(item.icon),
+      })),
+    [t]
+  )
+
   const searchEntries = React.useMemo<SearchEntry[]>(
     () =>
       categoryItems.flatMap((item) => [
@@ -109,7 +137,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           key: `category-${item.title}`,
           group: "Category" as const,
           title: item.title,
-          subtitle: "Category",
+          subtitle: t("sections.category"),
           url: item.url,
           icon: item.icon,
         },
@@ -122,7 +150,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           icon: item.icon,
         })),
       ]),
-    []
+    [categoryItems, t]
   )
 
   const collectionEntries = React.useMemo<SearchEntry[]>(
@@ -132,7 +160,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           key: `collection-${item.title}`,
           group: "Collection" as const,
           title: item.title,
-          subtitle: "Collection",
+          subtitle: t("sections.collection"),
           url: item.url,
           icon: item.icon,
         },
@@ -145,7 +173,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           icon: item.icon,
         })),
       ]),
-    []
+    [collectionItems, t]
   )
 
   const allEntries = React.useMemo(
@@ -258,8 +286,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <CommandIcon className="size-4" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">Acme Inc</span>
-                <span className="truncate text-xs">Enterprise</span>
+                <span className="truncate font-medium">{t("sidebar.company")}</span>
+                <span className="truncate text-xs">{t("sidebar.plan")}</span>
               </div>
             </div>
           </SidebarMenuItem>
@@ -284,7 +312,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="group relative z-10 flex h-9 w-full items-center gap-2 rounded-xl border border-zinc-600 bg-zinc-800 px-2.5 text-xs text-zinc-300 shadow-[0_1px_0_rgba(255,255,255,0.04)_inset] transition-all hover:text-zinc-100"
             >
               <MagnifyingGlassIcon className="size-3.5 text-zinc-400 group-hover:text-zinc-200" />
-              <span className="flex-1 text-left">Search</span>
+              <span className="flex-1 text-left">{t("sidebar.search")}</span>
               <kbd className="rounded-md border border-zinc-600 bg-zinc-900 px-1.5 py-0.5 text-[10px] text-zinc-400 shadow-sm">
                 ⌘K
               </kbd>
@@ -292,12 +320,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </div>
         </div>
 
-        <NavMain label="Category" items={categoryItems} />
-        <NavMain label="Collection" items={collectionItems} />
+        <NavMain label={t("sections.category")} items={categoryItems} />
+        <NavMain label={t("sections.collection")} items={collectionItems} />
 
         <NavSecondary
           items={navSecondary.map((item) => ({
             ...item,
+            title: t(`sidebar.secondary.${normalizeI18nKey(item.title)}`, {
+              defaultValue: item.title,
+            }),
             icon: secondaryIcon(item.icon),
           }))}
           className="mt-auto"
@@ -326,7 +357,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <div className="border-b border-border/70 bg-gradient-to-b from-muted/50 to-transparent px-4 pb-3 pt-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
-                      Spotlight
+                      {t("sidebar.spotlight")}
                     </span>
                     <button
                       type="button"
@@ -353,7 +384,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         ref={searchInputRef}
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
-                        placeholder="Search tools, categories and collections..."
+                        placeholder={t("sidebar.searchPlaceholder")}
                         className="h-11 border-0 bg-transparent px-0 text-sm text-zinc-200 shadow-none placeholder:text-zinc-400 focus-visible:ring-0 dark:bg-transparent"
                       />
                     </div>
@@ -364,7 +395,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   className="no-scrollbar max-h-[55vh] overflow-y-auto p-2"
                 >
                   <div className="px-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                    Category
+                    {t("sections.category")}
                   </div>
                   {categoryResults.length ? (
                     categoryResults.map((item) => {
@@ -402,12 +433,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     })
                   ) : (
                     <div className="px-3 py-2 text-xs text-muted-foreground">
-                      No category found.
+                      {t("sidebar.noCategoryFound")}
                     </div>
                   )}
 
                   <div className="mt-2 px-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                    Collection
+                    {t("sections.collection")}
                   </div>
                   {collectionResults.length ? (
                     collectionResults.map((item) => {
@@ -445,7 +476,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     })
                   ) : (
                     <div className="px-3 py-2 text-xs text-muted-foreground">
-                      No collection found.
+                      {t("sidebar.noCollectionFound")}
                     </div>
                   )}
                 </div>
@@ -457,19 +488,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     <kbd className="rounded border border-border bg-background px-1.5 py-0.5">
                       ↓
                     </kbd>
-                    Navigate
+                    {t("sidebar.navigate")}
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <kbd className="rounded border border-border bg-background px-1.5 py-0.5">
                       Enter
                     </kbd>
-                    Open
+                    {t("sidebar.open")}
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <kbd className="rounded border border-border bg-background px-1.5 py-0.5">
                       Esc
                     </kbd>
-                    Close
+                    {t("sidebar.close")}
                   </span>
                 </div>
               </div>

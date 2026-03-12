@@ -1,0 +1,859 @@
+{
+  "badges": {
+    "highlight": "Destaque",
+    "new": "Novo",
+    "sponsored": "Patrocinado"
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "label": "IA",
+      "title": "IA",
+      "subtitle": "",
+      "subcategories": [
+        {
+          "id": "llms",
+          "label": "LLMs",
+          "title": "LLMs",
+          "subtitle": "Ferramentas focadas em modelos de linguagem"
+        },
+        {
+          "id": "ai-agents",
+          "label": "Agentes de IA",
+          "title": "Agentes de IA",
+          "subtitle": "Orquestracao de agentes e execucao de tarefas"
+        },
+        {
+          "id": "automation",
+          "label": "Automacao",
+          "title": "Automacao",
+          "subtitle": "Automacao de fluxos, integracoes e tarefas repetitivas"
+        }
+      ]
+    },
+    {
+      "id": "developer-tools",
+      "label": "Ferramentas Dev",
+      "title": "Ferramentas Dev",
+      "subtitle": "",
+      "subcategories": [
+        {
+          "id": "code-quality",
+          "label": "Qualidade de Codigo",
+          "title": "Qualidade de Codigo",
+          "subtitle": "Ferramentas para qualidade e manutencao de codigo"
+        },
+        {
+          "id": "testing",
+          "label": "Testes",
+          "title": "Testes",
+          "subtitle": "Stack de testes para frontend, backend e APIs"
+        },
+        {
+          "id": "ci-cd",
+          "label": "CI/CD",
+          "title": "CI/CD",
+          "subtitle": "Pipelines, build e deploy continuo"
+        }
+      ]
+    },
+    {
+      "id": "cms",
+      "label": "CMS",
+      "title": "CMS",
+      "subtitle": "",
+      "subcategories": [
+        {
+          "id": "headless-cms",
+          "label": "CMS Headless",
+          "title": "CMS Headless",
+          "subtitle": "CMS desacoplado para conteudo omnichannel"
+        },
+        {
+          "id": "traditional-cms",
+          "label": "CMS Tradicional",
+          "title": "CMS Tradicional",
+          "subtitle": "Solucoes classicas para gestao completa de sites"
+        },
+        {
+          "id": "static-site-cms",
+          "label": "CMS para Site Estatico",
+          "title": "CMS para Site Estatico",
+          "subtitle": "CMS para sites estaticos e fluxo Git-based"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "best-rag-tools",
+      "label": "Melhores Ferramentas de RAG"
+    },
+    {
+      "id": "best-ai-agent-frameworks",
+      "label": "Melhores Frameworks de Agentes IA"
+    },
+    {
+      "id": "best-devops-tools",
+      "label": "Melhores Ferramentas DevOps"
+    }
+  ],
+  "tools": [
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "shortDescription": "Roteamento e acesso unificado para multiplos provedores de LLM.",
+      "description": "OpenRouter helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "LLMs Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["llms"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": "/assets/tools/openrouter/logo.jpeg",
+      "bannerImagemUrl": "/assets/tools/openrouter/banner.jpg"
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "shortDescription": "Gateway com fallback, logs e controle de custo para apps com LLM.",
+      "description": "LiteLLM helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "LLMs Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["llms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "vercel-ai-sdk",
+      "name": "Vercel AI SDK",
+      "shortDescription": "Abstracoes para streaming, tool calling e interfaces de chat.",
+      "description": "Vercel AI SDK helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "LLMs Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["llms"],
+      "collections": [],
+      "badge": "new",
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "portkey",
+      "name": "Portkey",
+      "shortDescription": "Observabilidade e governanca para producao com modelos.",
+      "description": "Portkey helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "LLMs Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["llms"],
+      "collections": [],
+      "badge": "sponsored",
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "shortDescription": "Fluxos stateful para agentes com controle de execucao.",
+      "description": "LangGraph helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "AI Agents Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ai-agents"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "shortDescription": "Coordenacao de multiplos agentes por papeis e objetivos.",
+      "description": "CrewAI helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "AI Agents Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ai-agents"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "autogen",
+      "name": "AutoGen",
+      "shortDescription": "Framework para conversas multiagente com ferramentas.",
+      "description": "AutoGen helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "AI Agents Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ai-agents"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "smolagents",
+      "name": "Smolagents",
+      "shortDescription": "Biblioteca enxuta para agentes com foco em simplicidade.",
+      "description": "Smolagents helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "AI Agents Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ai-agents"],
+      "collections": [],
+      "badge": "new",
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "shortDescription": "Automacao de workflows com centenas de integracoes.",
+      "description": "n8n helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Automation Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["automation"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "shortDescription": "Orquestracao visual de processos e APIs.",
+      "description": "Make helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Automation Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["automation"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "shortDescription": "Automacao no-code para operacoes de produto e marketing.",
+      "description": "Zapier helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Automation Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["automation"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "pipedream",
+      "name": "Pipedream",
+      "shortDescription": "Workflows serverless para eventos, webhooks e cron.",
+      "description": "Pipedream helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Automation Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["automation"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube",
+      "shortDescription": "Analise estatica para bugs, vulnerabilidades e code smells.",
+      "description": "SonarQube helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Code Quality Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["code-quality"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "code-climate",
+      "name": "Code Climate",
+      "shortDescription": "Metricas de maintainability e cobertura de testes.",
+      "description": "Code Climate helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Code Quality Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["code-quality"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "shortDescription": "SAST rapido com regras customizaveis.",
+      "description": "Semgrep helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Code Quality Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["code-quality"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "snyk-code",
+      "name": "Snyk Code",
+      "shortDescription": "Deteccao de problemas de seguranca no codigo.",
+      "description": "Snyk Code helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Code Quality Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["code-quality"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "shortDescription": "E2E moderno com suporte multi-browser.",
+      "description": "Playwright helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Testing Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["testing"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "shortDescription": "Testes end-to-end com excelente DX para frontend.",
+      "description": "Cypress helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Testing Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["testing"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "shortDescription": "Runner de testes rapido para projetos TS/JS.",
+      "description": "Vitest helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Testing Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["testing"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "shortDescription": "Validacao e automacao de testes de API.",
+      "description": "Postman helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Testing Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["testing"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "shortDescription": "Automacao de pipelines integrada ao repositorio.",
+      "description": "GitHub Actions helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "CI/CD Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ci-cd"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "circleci",
+      "name": "CircleCI",
+      "shortDescription": "Execucao paralela e otimizacao de pipelines.",
+      "description": "CircleCI helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "CI/CD Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ci-cd"],
+      "collections": [],
+      "badge": "new",
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "buildkite",
+      "name": "Buildkite",
+      "shortDescription": "Infra flexivel para pipelines de alto volume.",
+      "description": "Buildkite helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "CI/CD Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ci-cd"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "argo-cd",
+      "name": "Argo CD",
+      "shortDescription": "GitOps para deploy continuo em Kubernetes.",
+      "description": "Argo CD helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "CI/CD Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["ci-cd"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "sanity",
+      "name": "Sanity",
+      "shortDescription": "Content lake e schema flexivel para produtos digitais.",
+      "description": "Sanity helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Headless CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["headless-cms"],
+      "collections": [],
+      "badge": "highlight",
+      "featured": true,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "contentful",
+      "name": "Contentful",
+      "shortDescription": "Plataforma enterprise para modelagem e entrega de conteudo.",
+      "description": "Contentful helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Headless CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["headless-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "strapi",
+      "name": "Strapi",
+      "shortDescription": "Headless CMS open-source com arquitetura API-first.",
+      "description": "Strapi helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Headless CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["headless-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "datocms",
+      "name": "DatoCMS",
+      "shortDescription": "CMS orientado a performance para experiencias web.",
+      "description": "DatoCMS helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Headless CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["headless-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "shortDescription": "Ecossistema robusto com plugins e temas em escala.",
+      "description": "WordPress helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Traditional CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["traditional-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "drupal",
+      "name": "Drupal",
+      "shortDescription": "CMS altamente customizavel para projetos complexos.",
+      "description": "Drupal helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Traditional CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["traditional-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "joomla",
+      "name": "Joomla",
+      "shortDescription": "CMS tradicional para portais e sites corporativos.",
+      "description": "Joomla helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Traditional CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["traditional-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "shortDescription": "Publicacao orientada a conteudo e newsletters.",
+      "description": "Ghost helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Traditional CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["traditional-cms"],
+      "collections": [],
+      "badge": "new",
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "decap-cms",
+      "name": "Decap CMS",
+      "shortDescription": "CMS Git-based com edicao visual para JAMstack.",
+      "description": "Decap CMS helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Static Site CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["static-site-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "tina",
+      "name": "Tina",
+      "shortDescription": "Edicao inline para sites React e markdown.",
+      "description": "Tina helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Static Site CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["static-site-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "cloudcannon",
+      "name": "CloudCannon",
+      "shortDescription": "Editor visual para times de conteudo em sites estaticos.",
+      "description": "CloudCannon helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Static Site CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["static-site-cms"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": null
+    },
+    {
+      "id": "pages-cms",
+      "name": "Pages CMS",
+      "shortDescription": "Gestao de conteudo simples para sites rapidos.",
+      "description": "Pages CMS helps teams select and run their tools better, with a focus on performance, usability, and day-to-day integration. The platform brings practical resources to speed up decisions, reduce operational friction, and keep the team stack consistent.",
+      "website": "#",
+      "teamAuthor": {
+        "name": "Static Site CMS Team",
+        "network": {
+          "name": "x",
+          "url": "#"
+        }
+      },
+      "subcategories": ["static-site-cms", "code-quality"],
+      "collections": [],
+      "badge": null,
+      "featured": false,
+      "rating": 5,
+      "logo": null,
+      "bannerImagemUrl": "https://marketplace.canva.com/EAED_WYebUA/2/0/1600w/canva-explore-brush-script-photo-facebook-cover-nmLQj7f0bVU.jpg"
+    }
+  ]
+}

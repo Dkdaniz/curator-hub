@@ -1,21 +1,24 @@
-# Community Data (Categories and Tools)
+# Community Data
 
-This folder is intentionally JSON-only so the community can contribute through Pull Requests.
+This project now uses two data sources:
 
-## Files
+- `community-platform.json`
+: platform config, sidebar secondary links, and platform UI translations
+- `catalog-content/<locale>.json`
+: localized catalog content (`categories`, `subcategories`, `collections`, `tools`)
 
-- `categories.json`: sidebar taxonomy (Category, Collection, and secondary links)
-- `tools.json`: tool catalog shown in the dashboard cards/details
+## Important
 
-## How to contribute
+- Sidebar categories/subcategories are built at runtime by traversing `catalog-content/<locale>.json`.
+- No category/subcategory is hardcoded in React components.
 
-1. Fork the repo.
-2. Edit `apps/blog/data/categories.json` and/or `apps/blog/data/tools.json`.
-3. Keep existing schema and field names.
-4. Open a Pull Request with a clear title and summary.
+## Workflow
 
-## Notes
+1. Edit catalog content in `apps/blog/data/catalog-content/en-US.json` and/or `apps/blog/data/catalog-content/pt-BR.json`.
+2. Run:
 
-- Use stable slugs in URLs (`#my-slug`) and in `tools.json` (`slug`).
-- Badge variants supported today: `new`, `highlight`, `sponsored`.
-- Keep descriptions short and objective.
+```bash
+npm run -w apps/blog i18n:sync
+```
+
+3. Open your PR.

@@ -1,6 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { parseAsString, parseAsStringEnum, useQueryState } from "nuqs"
 
 import { AppSidebar } from "@/components/app-sidebar"
 import {
@@ -16,9 +18,11 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "./sidebar"
 import {
   curatedByCategory,
   defaultHash,
+  itemCategorySlugByName,
   menuTrailByHash,
   type CuratedItem,
 } from "@/lib/curation-data"
+import { normalizeI18nKey } from "@/lib/i18n-keys"
 import { GlowingEffect } from "@repo/ui/glowing-effect"
 import { MegaphoneIcon, SparkleIcon, StarIcon } from "@phosphor-icons/react"
 
@@ -27,7 +31,7 @@ function Badge({
   variant,
 }: {
   label: string
-  variant: "highlight" | "new" | "sponsored"
+  variant: string
 }) {
   if (variant === "highlight") {
     return (
@@ -56,7 +60,7 @@ function Badge({
 }
 
 const glowByBadgeVariant: Record<
-  "new" | "highlight" | "sponsored",
+  string,
   { color: string; spread: number; borderWidth: number }
 > = {
   new: { color: "#304DEB", spread: 80, borderWidth: 3 },
@@ -68,10 +72,15 @@ const defaultIceGlow = { color: "#7dd3fc", spread: 72, borderWidth: 2.5 }
 
 export function DashboardPage() {
   const [activeHash, setActiveHash] = useState(defaultHash)
-  const [selectedItem, setSelectedItem] = useState<{
-    item: CuratedItem
-    index: number
-  } | null>(null)
+  const isInitialItemHashSync = useRef(true)
+  const [brokenCoverItemId, setBrokenCoverItemId] = useState<string | null>(null)
+  const [brokenLogoIds, setBrokenLogoIds] = useState<Record<string, true>>({})
+  const [lang, setLang] = useQueryState(
+    "lang",
+    parseAsStringEnum(["en-US", "pt-BR"]).withDefault("en-US")
+  )
+  const [selectedName, setSelectedName] = useQueryState("item", parseAsString)
+  const { t, i18n } = useTranslation()
 
   useEffect(() => {
     const updateHash = () => {
@@ -85,20 +94,95 @@ export function DashboardPage() {
   }, [])
 
   useEffect(() => {
-    setSelectedItem(null)
-  }, [activeHash])
+    if (i18n.resolvedLanguage !== lang) {
+      void i18n.changeLanguage(lang)
+    }
+  }, [i18n, lang])
+
+  useEffect(() => {
+    const isInitialRun = isInitialItemHashSync.current
+    if (isInitialItemHashSync.current) {
+      isInitialItemHashSync.current = false
+    }
+
+    if (!selectedName) {
+      return
+    }
+
+    const categorySlug = itemCategorySlugByName[selectedName]
+    if (!categorySlug) {
+      return
+    }
+
+    if (categorySlug === activeHash) {
+      return
+    }
+
+    if (isInitialRun) {
+      window.location.hash = categorySlug
+      return
+    }
+
+    // After first load, manual menu navigation wins over stale ?item
+    void setSelectedName(null)
+  }, [activeHash, selectedName, setSelectedName])
 
   const activeCategory =
     curatedByCategory[activeHash] ?? curatedByCategory[defaultHash]
   const activeTrail =
     menuTrailByHash[activeHash] ?? menuTrailByHash[defaultHash]
+
+  const selectedItem = useMemo(() => {
+    if (!selectedName) {
+      return null
+    }
+
+    const matchedItem = activeCategory.items.find(
+      (item) => item.name === selectedName
+    )
+
+    if (!matchedItem) {
+      return null
+    }
+
+    const itemIndex = activeCategory.items.findIndex((item) => item.name === matchedItem.name)
+
+    return {
+      item: matchedItem,
+      index: itemIndex >= 0 ? itemIndex : 0,
+    }
+  }, [selectedName, activeCategory.items])
+
   const breadcrumbLabel = selectedItem?.item.name ?? activeTrail.label
+  const activeCategoryTitle = t(`curation.categories.${activeHash}.title`, {
+    defaultValue: activeCategory.title,
+  })
+  const activeCategorySubtitle = t(`curation.categories.${activeHash}.subtitle`, {
+    defaultValue: activeCategory.subtitle,
+  })
   const detailAuthor =
-    selectedItem?.item.author ?? `Equipe ${activeCategory.title}`
+    selectedItem?.item.author ?? `${activeCategoryTitle} Team`
   const detailWebsite = selectedItem?.item.website ?? "#"
-  const detailLongDescription =
-    selectedItem?.item.fullDescription ??
-    `${selectedItem?.item.name} ajuda times a selecionar e operar melhor suas ferramentas, com foco em performance, usabilidade e integração no dia a dia. A plataforma reúne recursos práticos para acelerar decisões, reduzir fricção na operação e manter consistência no stack da equipe.`
+  const detailLongDescription = selectedItem
+    ? t(`curation.toolDescriptions.${selectedItem.item.id}`, {
+        defaultValue:
+          selectedItem.item.fullDescription ?? selectedItem.item.description,
+      })
+    : ""
+  const selectedCoverItemId = selectedItem?.item.id ?? null
+  const isCoverImageBroken =
+    Boolean(selectedCoverItemId) && brokenCoverItemId === selectedCoverItemId
+  const isLogoBroken = (itemId: string) => Boolean(brokenLogoIds[itemId])
+
+  const markLogoAsBroken = (itemId: string) => {
+    setBrokenLogoIds((current) => {
+      if (current[itemId]) {
+        return current
+      }
+      return { ...current, [itemId]: true }
+    })
+  }
+
   const recommendedItems = (() => {
     const targetSize = 4
     const selectedName = selectedItem?.item.name
@@ -119,6 +203,22 @@ export function DashboardPage() {
     return [...fromCurrentCategory, ...fromOtherCategories].slice(0, targetSize)
   })()
 
+  const openItem = (item: CuratedItem) => {
+    void setSelectedName(item.name)
+  }
+
+  const closeItem = () => {
+    void setSelectedName(null)
+  }
+
+  const getItemDescription = (item: CuratedItem) => {
+    const categorySlug = itemCategorySlugByName[item.name] ?? activeHash
+    const itemKey = normalizeI18nKey(item.name)
+    return t(`curation.items.${categorySlug}.${itemKey}.description`, {
+      defaultValue: item.description,
+    })
+  }
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -134,12 +234,18 @@ export function DashboardPage() {
               <BreadcrumbList>
                 <BreadcrumbItem className="hidden md:block">
                   <BreadcrumbLink href={`#${activeHash}`}>
-                    {activeTrail.section}
+                    {t(`sections.${activeTrail.section.toLowerCase()}`)}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="hidden md:block" />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{breadcrumbLabel}</BreadcrumbPage>
+                  <BreadcrumbPage>
+                    {selectedItem
+                      ? breadcrumbLabel
+                      : t(`curation.hashLabels.${activeHash}`, {
+                          defaultValue: breadcrumbLabel,
+                        })}
+                  </BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
@@ -149,25 +255,29 @@ export function DashboardPage() {
           <section className="space-y-3">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">
-                {activeCategory.title}
+                {activeCategoryTitle}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {activeCategory.subtitle}
+                {activeCategorySubtitle}
               </p>
             </div>
             {selectedItem ? (
               <section className="mx-auto w-full max-w-2xl space-y-8">
                 <button
                   type="button"
-                  onClick={() => setSelectedItem(null)}
+                  onClick={closeItem}
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs hover:bg-accent"
                 >
-                  ← Go back
+                  ← {t("actions.back")}
                 </button>
 
                 <div className="rounded-2xl border border-border/80 bg-card/70 p-4 shadow-sm">
                   <div
-                    className="mb-4 h-36 rounded-xl border border-white/20"
+                    className={`relative mb-4 h-36 overflow-hidden rounded-xl ${
+                      selectedItem.item.bannerImagemUrl && !isCoverImageBroken
+                        ? ""
+                        : "border border-white/20"
+                    }`}
                     style={{
                       background:
                         selectedItem.index % 3 === 0
@@ -176,17 +286,45 @@ export function DashboardPage() {
                             ? "linear-gradient(135deg, #a78bfa 0%, #6366f1 45%, #22d3ee 100%)"
                             : "linear-gradient(135deg, #22d3ee 0%, #60a5fa 50%, #93c5fd 100%)",
                     }}
-                  />
+                  >
+                    {selectedItem.item.bannerImagemUrl && !isCoverImageBroken ? (
+                      <img
+                        src={selectedItem.item.bannerImagemUrl}
+                        alt={`${selectedItem.item.name} cover`}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                        onError={() =>
+                          setBrokenCoverItemId(selectedItem.item.id)
+                        }
+                      />
+                    ) : null}
+                  </div>
 
                   <div className="mb-3 space-y-3">
                     <div className="flex items-center gap-3">
                       <div
-                        className="size-11 rounded-lg border border-white/20"
+                        className={`size-11 rounded-lg ${
+                          selectedItem.item.logoUrl &&
+                          !isLogoBroken(selectedItem.item.id)
+                            ? ""
+                            : "border border-white/20"
+                        }`}
                         style={{
                           background:
                             "linear-gradient(135deg, #a78bfa 0%, #6366f1 45%, #22d3ee 100%)",
                         }}
-                      />
+                      >
+                        {selectedItem.item.logoUrl &&
+                        !isLogoBroken(selectedItem.item.id) ? (
+                          <img
+                            src={selectedItem.item.logoUrl}
+                            alt={`${selectedItem.item.name} logo`}
+                            className="h-full w-full rounded-lg object-cover"
+                            loading="lazy"
+                            onError={() => markLogoAsBroken(selectedItem.item.id)}
+                          />
+                        ) : null}
+                      </div>
                       <h3 className="text-3xl font-semibold tracking-tight">
                         {selectedItem.item.name}
                       </h3>
@@ -196,7 +334,7 @@ export function DashboardPage() {
                         href={detailWebsite}
                         className="rounded-md border border-border bg-background px-3 py-1.5 text-xs hover:bg-accent"
                       >
-                        Visit Website
+                        {t("actions.visitWebsite")}
                       </a>
                       <span className="rounded-md border border-border bg-background px-3 py-1.5 text-xs text-yellow-500">
                         ★★★★★
@@ -205,7 +343,7 @@ export function DashboardPage() {
                   </div>
 
                   <p className="text-sm text-muted-foreground">
-                    {selectedItem.item.description}
+                    {getItemDescription(selectedItem.item)}
                   </p>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
                     {detailLongDescription}
@@ -223,25 +361,27 @@ export function DashboardPage() {
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">
-                          Founded by
+                          {t("labels.foundedBy")}
                         </p>
                         <p className="text-sm font-medium">{detailAuthor}</p>
                       </div>
                     </div>
                     <button className="rounded-md border border-sky-300/70 bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700 dark:border-sky-500/40 dark:bg-sky-500/15 dark:text-sky-200">
-                      Follow
+                      {t("actions.follow")}
                     </button>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="mb-3 text-sm font-semibold">Recommended</h4>
+                  <h4 className="mb-3 text-sm font-semibold">
+                    {t("labels.recommended")}
+                  </h4>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {recommendedItems.map((item, index) => (
                       <button
                         type="button"
                         key={item.name}
-                        onClick={() => setSelectedItem({ item, index })}
+                        onClick={() => openItem(item)}
                         className="rounded-xl border border-border/80 bg-card/70 p-3 text-left transition-colors hover:bg-card"
                       >
                         <div
@@ -255,7 +395,7 @@ export function DashboardPage() {
                         />
                         <p className="text-sm font-semibold">{item.name}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
-                          {item.description}
+                          {getItemDescription(item)}
                         </p>
                       </button>
                     ))}
@@ -264,11 +404,10 @@ export function DashboardPage() {
 
                 <div className="rounded-2xl border border-border/80 bg-card/70 p-4 shadow-sm">
                   <h4 className="text-2xl font-semibold tracking-tight">
-                    Subscribe to our newsletter 🤩
+                    {t("newsletter.title")}
                   </h4>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    We regularly list new indie products & makers. Get them in
-                    your inbox!
+                    {t("newsletter.description")}
                   </p>
                   <div className="mt-4 flex items-center rounded-full border border-border bg-background p-1">
                     <input
@@ -277,7 +416,7 @@ export function DashboardPage() {
                       className="h-10 flex-1 rounded-full border-0 bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground"
                     />
                     <button className="h-10 rounded-full bg-foreground px-5 text-sm font-medium text-background">
-                      Submit
+                      {t("actions.submit")}
                     </button>
                   </div>
                 </div>
@@ -286,18 +425,22 @@ export function DashboardPage() {
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {activeCategory.items.map((item, index) => {
                   const glowConfig = item.badge
-                    ? glowByBadgeVariant[item.badge.variant]
+                    ? glowByBadgeVariant[item.badge.variant] ?? defaultIceGlow
                     : defaultIceGlow
 
                   const card = (
                     <button
                       type="button"
-                      onClick={() => setSelectedItem({ item, index })}
+                      onClick={() => openItem(item)}
                       className="relative z-10 h-full w-full rounded-2xl border border-border/80 bg-card/70 p-3.5 text-left shadow-sm transition-colors hover:bg-card"
                     >
                       <div className="mb-4 flex items-start justify-between gap-2">
                         <div
-                          className="size-10 rounded-lg border border-white/20"
+                          className={`size-10 rounded-lg ${
+                            item.logoUrl && !isLogoBroken(item.id)
+                              ? ""
+                              : "border border-white/20"
+                          }`}
                           style={{
                             background:
                               index % 3 === 0
@@ -306,10 +449,22 @@ export function DashboardPage() {
                                   ? "linear-gradient(135deg, #a78bfa 0%, #6366f1 45%, #22d3ee 100%)"
                                   : "linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%)",
                           }}
-                        />
+                        >
+                          {item.logoUrl && !isLogoBroken(item.id) ? (
+                            <img
+                              src={item.logoUrl}
+                              alt={`${item.name} logo`}
+                              className="h-full w-full rounded-lg object-cover"
+                              loading="lazy"
+                              onError={() => markLogoAsBroken(item.id)}
+                            />
+                          ) : null}
+                        </div>
                         {item.badge ? (
                           <Badge
-                            label={item.badge.label}
+                            label={t(`badges.${item.badge.variant}`, {
+                              defaultValue: item.badge.label,
+                            })}
                             variant={item.badge.variant}
                           />
                         ) : null}
@@ -318,7 +473,7 @@ export function DashboardPage() {
                         {item.name}
                       </h3>
                       <p className="mt-1.5 text-sm text-muted-foreground">
-                        {item.description}
+                        {getItemDescription(item)}
                       </p>
                     </button>
                   )
@@ -345,6 +500,17 @@ export function DashboardPage() {
               </div>
             )}
           </section>
+          <div className="fixed right-4 bottom-4 z-20">
+            <button
+              type="button"
+              onClick={() =>
+                void setLang(lang === "pt-BR" ? "en-US" : "pt-BR")
+              }
+              className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-accent"
+            >
+              {lang === "pt-BR" ? "EN-US" : "PT-BR"}
+            </button>
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>
